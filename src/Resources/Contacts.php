@@ -38,7 +38,9 @@ class Contacts
     public function upsert(Identifier|string $identifier, array $attributes = []): Contact
     {
         $identifier = Identifier::from($identifier);
-        $path = 'contacts/identifiers/'.$identifier->key->value.'/'.rawurlencode($identifier->value);
+        // Bird refuses an encoded `@` or `+` in the identifier ("identifier failed validation").
+        $value = str_replace(['%40', '%2B'], ['@', '+'], rawurlencode($identifier->value));
+        $path = 'contacts/identifiers/'.$identifier->key->value.'/'.$value;
 
         $response = $this->bird->request('patch', $path, ['attributes' => $attributes], "save contact `{$identifier->value}`");
 

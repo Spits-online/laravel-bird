@@ -55,8 +55,8 @@ it('upserts a contact by phone number or email address', function (string $ident
         && $request->url() === CONTACTS.$path
         && $request->data() === ['attributes' => ['firstName' => 'Jane']]);
 })->with([
-    'phone' => ['+31612345678', '/identifiers/phonenumber/%2B31612345678'],
-    'email' => ['jane@example.com', '/identifiers/emailaddress/jane%40example.com'],
+    'phone' => ['+31612345678', '/identifiers/phonenumber/+31612345678'],
+    'email' => ['jane@example.com', '/identifiers/emailaddress/jane@example.com'],
 ]);
 
 it('deletes a contact', function () {
