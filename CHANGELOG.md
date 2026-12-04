@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-12-03
+
+### Fixed
+- `Bird::contacts()->upsert()` failed with HTTP 422 "identifier failed validation" on every call, because the `@` of an email address and the `+` of a phone number went into the URL encoded. They now go in as they are.
+
 ## [2.0.2] - 2026-10-09
 
 ### Changed
